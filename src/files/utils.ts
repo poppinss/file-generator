@@ -8,6 +8,7 @@
  */
 
 import bytes from 'bytes'
+import { randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { dirname as pathDirname } from 'node:path'
 
@@ -28,6 +29,21 @@ export function toBuffer(fileSize: string | number, contents: Buffer) {
 
   const contentsSize = contents.length
   return Buffer.alloc(size < contentsSize ? contentsSize : size, contents, 'binary')
+}
+
+/**
+ * Creates a file generator using an in-memory template.
+ */
+export function createGenerator(extension: string, mime: string, initialBytes: Buffer) {
+  return async function (
+    fileSize: number | string,
+    fileName?: string
+  ): Promise<{ contents: Buffer; size: number; name: string; mime: string }> {
+    const name = fileName ?? `${randomUUID()}.${extension}`
+    const contents = toBuffer(fileSize, initialBytes)
+
+    return { contents, mime, size: contents.length, name }
+  }
 }
 
 /**

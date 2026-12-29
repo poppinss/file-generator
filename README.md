@@ -5,7 +5,7 @@
 
 This package allows you generate fake in-memory files of varying sizes. The generated file buffer can be used to test file uploads.
 
-- Support for `docx`, `csv`, `xlsx`, `pdf`, `png`, `jpg`, and `gif` files.
+- Support for `docx`, `csv`, `xlsx`, `pdf`, `png`, `jpg`, `gif`, `mp3`, `mp4`, and `wav` files.
 - Passes the [magic number file](https://gist.github.com/leommoore/f9e57ba2aa4bf197ebc5) validation.
 - The file contents are kept inside memory as a buffer. No files are written to the disk.
 
@@ -42,6 +42,7 @@ You can also define a custom file name as the second argument.
 
 ```ts
 await fileGenerator.generatePng('1mb', 'avatar.png')
+await fileGenerator.generateMp4('5mb', 'clip.mp4')
 ```
 
 ## Usage with form-data
@@ -71,8 +72,11 @@ Following are the available methods to generate different files.
 - `generateDocx` - Generate a Microsoft word doc file (passes [file-type][1] validation).
 - `generateGif` - Generate a gif file (passes [file-type][1] validation).
 - `generateJpg` - Generate a jpeg file (passes [file-type][1] validation).
+- `generateMp3` - Generate an MP3 audio file (passes [file-type][1] validation).
+- `generateMp4` - Generate an MP4 video file (passes [file-type][1] validation).
 - `generatePdf` - Generate a pdf file (passes [file-type][1] validation).
 - `generatePng` - Generate a png file (passes [file-type][1] validation).
+- `generateWav` - Generate a WAV audio file (passes [file-type][1] validation).
 - `generateXlsx` - Generate a Microsoft excel spreadsheet (passes [file-type][1] validation).
 - `generateCsv` - Generate a CSV file.
 
